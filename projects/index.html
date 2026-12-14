@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=draftingwall2">
-  <script src="projects.js?v=draftingwall2" defer></script>
+  <link rel="stylesheet" href="projects.css?v=draftingwall3">
+  <script src="projects.js?v=draftingwall3" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -198,10 +198,18 @@ body[data-theme="fabrications"] .scroll-measure{display:block;position:fixed;rig
 .measure-ticks{position:absolute;bottom:0;left:0;width:100%;background:repeating-linear-gradient(to top,#27353a 0 1px,transparent 1px 8px) left bottom/6px 100% no-repeat;}
 .measure-ticks span{position:absolute;right:1px;font:8px monospace;}
 @media(max-width:600px){body[data-theme="fabrications"] .scroll-measure{right:2px;transform:scale(.75);transform-origin:bottom right;}}
+
+/* Explicit vector silhouettes avoid transparent padding in the original tool assets. */
+.drafting-wall::before,.drafting-wall::after{display:none;}
+.drafting-wall .draft-tools{opacity:.38;fill:#020b12;stroke:none;}
+body[data-theme="fabrications"] .drafting-wall .draft-tools{height:auto;width:100%;aspect-ratio:1440/900;}
+.measure-ticks{background:none;}
+.measure-ticks i{position:absolute;left:0;height:1px;background:#27353a;}
+@media(max-width:600px){body[data-theme="fabrications"] .scroll-measure{transform:none;right:2px;width:30px;height:36px;bottom:12px;}.measure-tape{bottom:30px;left:7px;width:15px;max-height:none;}.measure-housing{font-size:9px;}}
 </style>
 </head>
 <body class="collection-page">
-<div class="drafting-wall" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#b5d5e6" stroke-width="1.2"><circle cx="230" cy="310" r="245"/><circle cx="230" cy="310" r="210" stroke-dasharray="9 7"/><path d="M-50 310H510 M230 25V595 M55 135L405 485 M55 485L405 135"/><circle cx="1170" cy="690" r="320"/><circle cx="1170" cy="690" r="285" stroke-dasharray="10 8"/><path d="M820 690H1520 M1170 340V1040 M920 440L1420 940 M920 940L1420 440"/><path d="M680 90Q800 30 920 110 M680 90l18 -2 -8 -15 M540 760q30 -20 60 0t60 0t60 0"/></svg></div>
+<div class="drafting-wall" aria-hidden="true"><svg class="draft-tools" viewBox="0 0 1440 900" aria-hidden="true"><g transform="translate(100 250) rotate(-30) scale(2.5)"><path d="M-24 -90 L-24 -50 Q-52 -28 -42 8 Q-35 30 -12 36 L-12 210 Q0 230 12 210 L12 36 Q48 22 44 -12 Q42 -37 24 -50 L24 -90 L9 -72 L9 -45 L-9 -45 L-9 -72Z"/></g><g transform="translate(1320 460) rotate(28) scale(2.8)"><path d="M-13 -125 L13 -125 L13 30 L24 48 L24 155 Q24 180 0 180 Q-24 180 -24 155 L-24 48 L-13 30Z"/><path d="M-13 -125 L-8 -150 H8 L13 -125Z"/></g></svg><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#b5d5e6" stroke-width="1.2"><circle cx="230" cy="310" r="245"/><circle cx="230" cy="310" r="210" stroke-dasharray="9 7"/><path d="M-50 310H510 M230 25V595 M55 135L405 485 M55 485L405 135"/><circle cx="1170" cy="690" r="320"/><circle cx="1170" cy="690" r="285" stroke-dasharray="10 8"/><path d="M820 690H1520 M1170 340V1040 M920 440L1420 940 M920 940L1420 440"/><path d="M680 90Q800 30 920 110 M680 90l18 -2 -8 -15 M540 760q30 -20 60 0t60 0t60 0"/></svg></div>
   <header class="collection-header">
     <a href="../index.html">← HUNT YOUR VIZION</a>
     <h1 id="pageTitle">PROJECTS</h1>
@@ -213,7 +221,7 @@ body[data-theme="fabrications"] .scroll-measure{display:block;position:fixed;rig
     </nav>
   </header>
   <main id="projectContent"><p>Loading projects…</p></main>
-<div class="scroll-measure" aria-hidden="true"><div class="measure-tape"><div class="measure-ticks"></div></div><div class="measure-housing">H V</div></div><script>
-(()=>{const tape=document.querySelector(".measure-tape"),ticks=document.querySelector(".measure-ticks");let pending=false;function draw(){pending=false;if(document.body.dataset.theme!=="fabrications")return;const y=Math.max(0,scrollY),max=Math.max(0,innerHeight-65),length=Math.min(y,max);tape.style.height=length+"px";ticks.style.height=length+"px";ticks.replaceChildren();const offset=Math.max(0,y-length);for(let n=Math.ceil(offset/48);n<=Math.floor(y/48);n++){const label=document.createElement("span");label.textContent=n;label.style.bottom=(y-n*48)+"px";ticks.append(label);}}function queue(){if(!pending){pending=true;requestAnimationFrame(draw);}}addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);new MutationObserver(queue).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});queue();})();
+<div class="scroll-measure" aria-hidden="true"><div class="measure-tape"><div class="measure-ticks"></div></div><div class="measure-housing">K H</div></div><script>
+(()=>{const tape=document.querySelector(".measure-tape"),ticks=document.querySelector(".measure-ticks");let pending=false;function draw(){pending=false;if(document.body.dataset.theme!=="fabrications")return;const y=Math.max(0,scrollY),max=Math.max(0,tape.parentElement.getBoundingClientRect().bottom-65),length=Math.min(y,max);tape.style.height=length+"px";ticks.style.height=length+"px";ticks.replaceChildren();const offset=Math.max(0,y-length);for(let n=Math.ceil(offset/8);n<=Math.floor(y/8);n++){const mark=document.createElement("i");mark.style.bottom=(y-n*8)+"px";mark.style.width=(n%6===0?8:n%3===0?6:3)+"px";ticks.append(mark);}for(let n=Math.ceil(offset/48);n<=Math.floor(y/48);n++){const label=document.createElement("span");label.textContent=n;label.style.bottom=(y-n*48)+"px";ticks.append(label);}}function queue(){if(!pending){pending=true;requestAnimationFrame(draw);}}addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);window.visualViewport?.addEventListener("resize",queue);new MutationObserver(queue).observe(document.body,{attributes:true,attributeFilter:["data-theme"]});queue();})();
 </script></body>
 </html>
