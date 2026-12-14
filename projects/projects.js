@@ -45,11 +45,9 @@ function detail(project) {
   title.textContent = categoryNames[project.category].toUpperCase();
   document.title = project.title + " | Hunt Your Vizion";
   const main = element("article", "project-detail");
-  const back = element("a", "back-link", "← Back to " + categoryNames[project.category]);
-  back.href = "?category=" + encodeURIComponent(project.category);
   const heading = element("header", "project-heading");
   heading.append(element("p", "section-code", {fabrications:"WORKSHOP / PROJECT FILE",films:"SCREENING ROOM / PRODUCTION FILE",interacts:"SYSTEM / PROJECT DATA"}[project.category] || "PROJECT FILE"), element("h2", "", project.title));
-  main.append(back, heading);
+  main.append(heading);
   if (project.year) main.append(element("p", "project-year", project.year));
   if (project.description) main.append(element("p", "project-description", project.description));
   main.append(element("h3", "gallery-heading", {fabrications:"Documentation / Figure index",films:"Production / Frame archive",interacts:"Media / Visual data"}[project.category] || "Documentation"));
@@ -58,7 +56,9 @@ function detail(project) {
   const close = element("button", "", "Close ×");
   close.type = "button";
   const large = element("img");
-  viewer.append(close, large);
+  const enlarged = frame(large, project.category, 0);
+  enlarged.classList.add("enlarged-frame");
+  viewer.append(close, enlarged);
   close.addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
   viewer.addEventListener("close", () => { large.removeAttribute("src"); });
@@ -81,6 +81,7 @@ function detail(project) {
       photo.addEventListener("click", () => {
         large.src = img.src;
         large.alt = img.alt;
+        enlarged.querySelector(".frame-label").textContent = photo.parentElement.querySelector(".frame-label").textContent;
         viewer.showModal();
       });
       gallery.append(frame(photo, project.category, gallery.children.length));

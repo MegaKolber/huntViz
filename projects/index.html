@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=controlboard6">
-  <script src="projects.js?v=controlboard6" defer></script>
+  <link rel="stylesheet" href="projects.css?v=themedframes1">
+  <script src="projects.js?v=themedframes1" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -104,6 +104,34 @@ body.collection-page{width:100%;max-width:none;margin:0;padding:clamp(20px,4vw,6
 body.collection-page > .collection-header,body.collection-page > #projectContent{width:calc(100% - 2 * clamp(20px,4vw,60px));max-width:calc(1120px - 2 * clamp(20px,4vw,60px));margin-left:auto;margin-right:auto;}
 body.collection-page[data-theme="interacts"] .circuit-board{left:0;right:auto;transform:none;}
 body[data-theme="interacts"] .media-frame,body[data-theme="interacts"] .project-card{--frame-alpha:calc(.5 + var(--activity) * .666667);}
+
+
+/* Continuous film archive: each row is a connected strip. */
+body[data-theme="films"] .project-detail .project-media{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 0;align-items:stretch;}
+body[data-theme="films"] .project-detail .project-media > .media-frame{display:flex;flex-direction:column;justify-content:center;margin:0;padding:26px 9px 29px;border:0;border-right:1px solid #615747;border-radius:0;background:#090909;min-width:0;}
+body[data-theme="films"] .project-detail .project-media > .media-frame::before,body[data-theme="films"] .project-detail .project-media > .media-frame::after{left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 5px,#b6aa94 5px 15px,transparent 15px 20px);}
+body[data-theme="films"] .project-detail .project-media > .media-frame::before{top:7px;}
+body[data-theme="films"] .project-detail .project-media > .media-frame::after{bottom:7px;}
+body[data-theme="films"] .project-detail .project-media .frame-label{margin-top:9px;}
+@media(max-width:760px){body[data-theme="films"] .project-detail .project-media{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* Blueprint drafting frame: decorative ticks, not physical measurements. */
+.media-frame[data-kind="fabrications"],.project-card[data-kind="fabrications"]{position:relative;border:1px solid #8fbcd0;background-color:#102a3bcc;background-image:repeating-linear-gradient(90deg,#9abed0 0 1px,transparent 1px 9px),repeating-linear-gradient(0deg,#9abed0 0 1px,transparent 1px 9px);background-size:calc(100% - 24px) 5px,5px calc(100% - 24px);background-position:center 5px,5px center;background-repeat:no-repeat;}
+body[data-theme="fabrications"] .project-detail .project-media > .media-frame{padding:17px 12px 12px 17px;}
+.media-frame[data-kind="fabrications"]::before,.project-card[data-kind="fabrications"]::before{content:"";position:absolute;inset:3px;border:1px solid #9abed066;pointer-events:none;}
+.media-frame[data-kind="fabrications"]::after,.project-card[data-kind="fabrications"]::after{content:"+";position:absolute;bottom:3px;right:4px;color:#9abed0;font:12px monospace;pointer-events:none;}
+/* Electronic monitor trim. */
+body[data-theme="interacts"] .media-frame::before,body[data-theme="interacts"] .project-card::before{inset:3px;background:radial-gradient(circle at 3px 3px,#c2b89a 1px,#111b15 2px,transparent 3px),radial-gradient(circle at calc(100% - 3px) 3px,#c2b89a 1px,#111b15 2px,transparent 3px),radial-gradient(circle at 3px calc(100% - 3px),#c2b89a 1px,#111b15 2px,transparent 3px),radial-gradient(circle at calc(100% - 3px) calc(100% - 3px),#c2b89a 1px,#111b15 2px,transparent 3px);}
+body[data-theme="interacts"] .media-frame .frame-label{border-top:1px solid #81916e66;padding:7px 5px 0;}
+body[data-theme="interacts"] .media-frame .frame-label::after{content:"";float:right;width:28px;height:8px;background:repeating-linear-gradient(90deg,#82917a 0 2px,transparent 2px 5px);}
+/* Keep the original visual housing in the enlarged viewer. */
+.photo-viewer{width:max-content;max-width:96vw;max-height:96dvh;overflow:auto;padding:34px 12px 12px;}
+.photo-viewer .enlarged-frame{position:relative;margin:0 auto;width:max-content;max-width:100%;transform:none!important;--activity:0.75;}
+.photo-viewer .enlarged-frame img{display:block;width:auto;height:auto;max-width:calc(96vw - 70px);max-height:calc(96dvh - 145px);object-fit:contain;margin:0 auto;}
+.photo-viewer .enlarged-frame[data-kind="films"]{padding:26px 12px 29px;}
+.photo-viewer .enlarged-frame[data-kind="fabrications"]{padding:18px 14px 14px 18px;}
+.photo-viewer .enlarged-frame[data-kind="interacts"]{padding:12px;--frame-alpha:1;}
+.photo-viewer .enlarged-frame .frame-label{margin-top:8px;}
+.photo-viewer button{z-index:2;}
 
 </style>
 </head>
