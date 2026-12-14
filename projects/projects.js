@@ -95,7 +95,6 @@ function detail(project) {
   main.append(gallery, viewer);
   content.replaceChildren(main);
   if (project.category === "fabrications") arrangeBlueprint(gallery);
-  if (project.category === "films") activateFilmMotion(gallery);
 }
 fetch("../projects.json", { cache: "no-store" })
   .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
@@ -266,35 +265,4 @@ function arrangeBlueprint(gallery){
  }
  let queued=false;function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();});}}
  const observer=new ResizeObserver(queue);frames.forEach(f=>observer.observe(f));window.addEventListener("resize",queue);queue();
-}
-
-function activateFilmMotion(gallery){
- const reduced=matchMedia("(prefers-reduced-motion: reduce)");
- let pointer=null,pending=false;
- function draw(){
-  pending=false;
-  const vh=window.innerHeight,vw=document.documentElement.clientWidth,y=scrollY,max=Math.max(0,document.documentElement.scrollHeight-vh);
-  const rows=[...gallery.querySelectorAll(".film-row")];
-  rows.forEach((row,i)=>{
-   const strip=row.querySelector(".film-strip"),center=row.querySelector(".film-center");
-   const r=row.getBoundingClientRect(),mid=r.top+y+r.height/2;
-   const start=Math.max(0,mid-vh+r.height*.15),end=Math.min(max,mid-r.height*.15);
-   const progress=end>start?Math.max(0,Math.min(1,(y-start)/(end-start))):.5;
-   const angle=Math.abs(parseFloat(strip.style.getPropertyValue("--strip-angle"))||0)*Math.PI/180;
-   const margin=10+Math.sin(angle)*center.offsetHeight/2;
-   const travel=Math.max(0,(vw-center.offsetWidth)/2-margin);
-   strip.style.setProperty("--film-shift",(reduced.matches?0:travel*(2*progress-1)*(i%2?-1:1))+"px");
-  });
-  gallery.querySelectorAll(".film-filler").forEach(cell=>{
-   const r=cell.getBoundingClientRect();
-   const distance=pointer?Math.hypot(pointer.x-r.left-r.width/2,pointer.y-r.top-r.height/2):Infinity;
-   cell.style.setProperty("--film-light",String(.32+.68*Math.max(0,1-distance/210)));
-  });
- }
- function queue(){if(!pending){pending=true;requestAnimationFrame(draw);}}
- addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);
- document.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){pointer={x:e.clientX,y:e.clientY};queue();}},{passive:true});
- document.documentElement.addEventListener("pointerleave",()=>{pointer=null;queue();});
- addEventListener("blur",()=>{pointer=null;queue();});
- new ResizeObserver(queue).observe(gallery);queue();
 }
