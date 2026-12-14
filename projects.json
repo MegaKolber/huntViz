@@ -1,62 +1,62 @@
 [
   {
-    "id": "fabrications/magical_museum",
-    "category": "fabrications",
+    "id": "interacts/magical_museum",
+    "category": "interacts",
     "title": "Magical Museum",
     "year": "2026",
-    "cover": "projects/fabrications/magical_museum/cover.JPG",
+    "cover": "projects/interacts/magical_museum/cover.JPG",
     "description": "Magical Museum is an interactive children's book that brings its illustrated world to life through animation, technology, and physical fabrication.\n\nReaders place the book inside a custom-built pedestal that recognizes individual pages and displays corresponding 3D animations. Using an optical illusion known as Pepper's Ghost, animated characters appear to exist within a physical space, creating a magical experience that extends beyond the printed page.\n\nMy Contribution\n\nAs the fabrication lead, I was responsible for designing and constructing the interactive pedestal, developing the page-recognition system, and integrating the hardware and software that bring the animations to life.\n\nBy the end of the fall semester, our team had completed a functional pedestal, two character models, and three 30-second animations, establishing a foundation for continued development.\n\nTeam & Roles\n\nAbby — Animation Lead, Illustration\nEvie — Illustration and Design Lead\nHannah — 3D Modeling Lead, Animation\nKolby Hunt — Fabrication and Technical Development",
     "media": [
       {
-        "src": "projects/fabrications/magical_museum/20260930_134533.jpg",
+        "src": "projects/interacts/magical_museum/20260930_134533.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/20261119_222506.jpg",
+        "src": "projects/interacts/magical_museum/20261119_222506.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/20261202_144540.jpg",
+        "src": "projects/interacts/magical_museum/20261202_144540.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/20261202_161223.jpg",
+        "src": "projects/interacts/magical_museum/20261202_161223.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/4b8cb055-d9fe-4fc7-bada-2d04f5c5d407.jpg",
+        "src": "projects/interacts/magical_museum/4b8cb055-d9fe-4fc7-bada-2d04f5c5d407.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_20261213_172059.jpg",
+        "src": "projects/interacts/magical_museum/IMG_20261213_172059.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_20261213_172104.jpg",
+        "src": "projects/interacts/magical_museum/IMG_20261213_172104.jpg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_3894.JPG",
+        "src": "projects/interacts/magical_museum/IMG_3894.JPG",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_3900.JPG",
+        "src": "projects/interacts/magical_museum/IMG_3900.JPG",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_3901.JPG",
+        "src": "projects/interacts/magical_museum/IMG_3901.JPG",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_6981.jpeg",
+        "src": "projects/interacts/magical_museum/IMG_6981.jpeg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/IMG_6982.jpeg",
+        "src": "projects/interacts/magical_museum/IMG_6982.jpeg",
         "type": "image"
       },
       {
-        "src": "projects/fabrications/magical_museum/cover.JPG",
+        "src": "projects/interacts/magical_museum/cover.JPG",
         "type": "image"
       }
     ]
