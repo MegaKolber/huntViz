@@ -161,9 +161,30 @@
     "category": "films",
     "title": "Remote Correspondent",
     "year": "",
-    "cover": "",
+    "cover": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.34.47PM.png",
     "description": "A video essay about video essays, created for History of Emerging Media Arts. Filmed during a spring-break trip through Chicago, Niagara Falls, and Toronto, the project uses editing to connect a single presenter across multiple locations in a coordinated field report.",
-    "media": []
+    "media": [
+      {
+        "src": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.34.47PM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.35.05PM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.35.25PM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.35.43PM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.36.08PM.png",
+        "type": "image"
+      }
+    ]
   },
   {
     "id": "fabrications/owl",
