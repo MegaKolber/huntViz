@@ -131,8 +131,8 @@ function activateBoard(){
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
  function draw(){
   svg.replaceChildren();traces=[];
-  const w=document.documentElement.clientWidth,h=Math.max(document.body.scrollHeight,innerHeight);
-  svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.style.height=h+"px";
+  const w=document.documentElement.clientWidth,h=Math.ceil(Math.max(document.querySelector("#projectContent").getBoundingClientRect().bottom+scrollY+40,innerHeight));
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);board.style.height=h+"px";svg.style.height=h+"px";
   nodes.forEach((node,i)=>{
    const r=node.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+scrollY+r.height/2;
    const rail=i%2? w-12:12, elbow=y-18-(i%3)*8;
@@ -164,5 +164,5 @@ function activateBoard(){
  power.addEventListener("click",()=>{enabled=!enabled;document.body.classList.toggle("board-off",!enabled);power.textContent=enabled?"LIGHTS ON":"LIGHTS OFF";power.setAttribute("aria-pressed",String(enabled));queue();});
  dial.addEventListener("input",queue);
  let layoutPending=false;function layout(){if(!layoutPending){layoutPending=true;requestAnimationFrame(()=>{layoutPending=false;draw();queue();});}}
- const observer=new ResizeObserver(layout);observer.observe(document.body);nodes.forEach(n=>observer.observe(n));window.addEventListener("resize",layout);layout();
+ const observer=new ResizeObserver(layout);observer.observe(document.querySelector("#projectContent"));nodes.forEach(n=>observer.observe(n));window.addEventListener("resize",layout);layout();
 }
