@@ -6,7 +6,7 @@
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="projects.css?v=film-motion1">
-  <script src="projects.js?v=filmreels8" defer></script>
+  <script src="projects.js?v=filmreels9" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -216,36 +216,28 @@ body[data-theme="films"] .film-filler img{filter:brightness(var(--film-light,.32
 body[data-theme="films"] .photo-viewer .enlarged-frame::after{pointer-events:none;}
 body[data-theme="films"] .photo-viewer .enlarged-frame img{outline:0;}
 body[data-theme="films"] .photo-viewer .enlarged-frame .frame-label::after{content:"REC  •  FRAME VIEW";float:right;color:#d4b78b;font:10px monospace;}
-body[data-theme="films"] .photo-viewer .enlarged-frame{background-image:linear-gradient(#eee,#eee),linear-gradient(#eee,#eee),linear-gradient(#eee,#eee),linear-gradient(#eee,#eee),linear-gradient(#eee,#eee),linear-gradient(#eee,#eee),linear-gradient(#eee,#eee),linear-gradient(#eee,#eee);background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;background-position:left 17px top 31px,left 17px top 31px,right 17px top 31px,right 17px top 31px,left 17px bottom 48px,left 17px bottom 48px,right 17px bottom 48px,right 17px bottom 48px;background-repeat:no-repeat;}
 body[data-theme="films"] .photo-viewer[open] .enlarged-frame{animation:film-focus .24s ease-out;}
 @keyframes film-focus{from{opacity:.45;scale:.98;}to{opacity:1;scale:1;}}
 @media(prefers-reduced-motion:reduce){body[data-theme="films"] .photo-viewer[open] .enlarged-frame{animation:none;}}
-.focus-brackets{position:absolute;inset:32px 17px 48px;pointer-events:none;z-index:3;background:linear-gradient(#fff,#fff) left top/18px 2px,linear-gradient(#fff,#fff) left top/2px 18px,linear-gradient(#fff,#fff) right top/18px 2px,linear-gradient(#fff,#fff) right top/2px 18px,linear-gradient(#fff,#fff) left bottom/18px 2px,linear-gradient(#fff,#fff) left bottom/2px 18px,linear-gradient(#fff,#fff) right bottom/18px 2px,linear-gradient(#fff,#fff) right bottom/2px 18px;background-repeat:no-repeat;filter:drop-shadow(0 1px 2px #000);}
 body[data-theme="films"] .project-detail .project-media > .film-row{width:82%;margin-left:auto;margin-right:auto;}
 .film-strip{transform:translateX(var(--film-shift,0px)) rotate(var(--strip-angle));}
 .film-filler img{filter:brightness(var(--spot,.32));transition:filter 100ms linear;}
-.film-viewfinder{position:absolute;inset:32px 20px 40px;pointer-events:none;}
-.film-viewfinder i{position:absolute;width:clamp(18px,5vw,45px);height:clamp(18px,5vw,45px);border:0 solid white;filter:drop-shadow(0 1px 2px #000);}
-.film-viewfinder i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px;}
-.film-viewfinder i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px;}
-.film-viewfinder i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px;}
-.film-viewfinder i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px;}
 .photo-viewer[open] .film-viewfinder{animation:finder-in .28s ease-out both;}
 @keyframes finder-in{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
 @media(prefers-reduced-motion:reduce){.photo-viewer[open] .film-viewfinder{animation:none;}}
 
-body[data-theme="films"] .photo-viewer .enlarged-frame{background-image:none;}
-.film-viewfinder-mount{position:relative;width:max-content;max-width:100%;margin:auto;}
-.film-viewfinder{inset:8px;z-index:2;}
-.film-viewfinder i{box-sizing:border-box;width:clamp(16px,4vw,36px);height:clamp(16px,4vw,36px);}
-.film-viewfinder i:nth-child(1){border-top-width:3px;border-left-width:3px;}
-.film-viewfinder i:nth-child(2){border-top-width:3px;border-right-width:3px;}
-.film-viewfinder i:nth-child(3){border-bottom-width:3px;border-left-width:3px;}
-.film-viewfinder i:nth-child(4){border-bottom-width:3px;border-right-width:3px;}
 
 body[data-theme="films"] .film-filler img{filter:brightness(.32)!important;transition:none;}
 
 body[data-theme="films"] .film-strip{transform:translateX(clamp(-50px,var(--film-shift,0px),50px)) rotate(var(--strip-angle));}
+
+.film-viewfinder-mount{position:relative;width:max-content;max-width:100%;margin:auto;}
+.film-viewfinder{position:absolute;inset:8px;pointer-events:none;z-index:2;}
+.film-viewfinder i{position:absolute;box-sizing:border-box;width:clamp(16px,4vw,36px);height:clamp(16px,4vw,36px);border:0 solid white;filter:drop-shadow(0 1px 2px #000);}
+.film-viewfinder i:nth-child(1){top:0;left:0;border-top-width:3px;border-left-width:3px;}
+.film-viewfinder i:nth-child(2){top:0;right:0;border-top-width:3px;border-right-width:3px;}
+.film-viewfinder i:nth-child(3){bottom:0;left:0;border-bottom-width:3px;border-left-width:3px;}
+.film-viewfinder i:nth-child(4){bottom:0;right:0;border-bottom-width:3px;border-right-width:3px;}
 </style>
 </head>
 <body class="collection-page">
