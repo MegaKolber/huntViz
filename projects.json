@@ -170,8 +170,25 @@
     "category": "fabrications",
     "title": "Giant Wall Owl",
     "year": "",
-    "cover": "",
+    "cover": "projects/fabrications/owl/20251109_172009.jpg",
     "description": "A large owl fabrication designed to be displayed on a wall.",
-    "media": []
+    "media": [
+      {
+        "src": "projects/fabrications/owl/20251109_172009.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/owl/20251109_184407.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/owl/20251111_184247.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/owl/Screenshot 2025-11-12 at 1.11.40PM.png",
+        "type": "image"
+      }
+    ]
   }
 ]
