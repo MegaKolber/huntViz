@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=controlboard4">
-  <script src="projects.js?v=controlboard4" defer></script>
+  <link rel="stylesheet" href="projects.css?v=controlboard5">
+  <script src="projects.js?v=controlboard5" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -96,6 +96,14 @@ body.collection-page[data-theme="interacts"] .circuit-board{left:50%;right:auto;
 body[data-theme="interacts"] .circuit-board svg{left:0;transform:none;}
 body[data-theme="interacts"] .media-frame,body[data-theme="interacts"] .project-card{--frame-alpha:calc(.75 + var(--activity) / 3);background:linear-gradient(145deg,rgba(70,80,68,var(--frame-alpha)),rgba(34,44,36,var(--frame-alpha)) 55%);border-color:rgba(131,144,120,var(--frame-alpha));box-shadow:inset 0 0 0 3px rgba(24,34,27,var(--frame-alpha)),0 5px 0 rgba(9,21,14,var(--frame-alpha)),0 0 calc(22px * var(--activity)) rgba(174,255,134,var(--activity));}
 body[data-theme="interacts"] .gallery-photo img,body[data-theme="interacts"] .project-card img{opacity:1;filter:none;}
+
+
+/* The body is the full viewport; only foreground content is constrained. */
+html{overflow-x:hidden;overflow-y:auto;height:auto;}
+body.collection-page{width:100%;max-width:none;margin:0;padding:clamp(20px,4vw,60px) 0;height:auto;min-height:100vh;overflow:clip;position:relative;}
+body.collection-page > .collection-header,body.collection-page > #projectContent{width:calc(100% - 2 * clamp(20px,4vw,60px));max-width:calc(1120px - 2 * clamp(20px,4vw,60px));margin-left:auto;margin-right:auto;}
+body.collection-page[data-theme="interacts"] .circuit-board{left:0;right:auto;transform:none;}
+body[data-theme="interacts"] .media-frame,body[data-theme="interacts"] .project-card{--frame-alpha:calc(.5 + var(--activity) * .666667);}
 
 </style>
 </head>
