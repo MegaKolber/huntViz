@@ -37,6 +37,14 @@ function detail(project) {
   if (project.year) main.append(element("p", "project-year", project.year));
   if (project.description) main.append(element("p", "project-description", project.description));
   const gallery = element("div", "project-media");
+  const viewer = element("dialog", "photo-viewer");
+  const close = element("button", "", "Close ×");
+  close.type = "button";
+  const large = element("img");
+  viewer.append(close, large);
+  close.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", () => { large.removeAttribute("src"); });
   for (const media of project.media) {
     if (media.type === "video") {
       const video = element("video");
@@ -49,10 +57,19 @@ function detail(project) {
       img.src = path(media.src);
       img.alt = project.title;
       img.loading = "lazy";
-      gallery.append(img);
+      const photo = element("button", "gallery-photo");
+      photo.type = "button";
+      photo.setAttribute("aria-label", "Enlarge photo " + (gallery.children.length + 1));
+      photo.append(img);
+      photo.addEventListener("click", () => {
+        large.src = img.src;
+        large.alt = img.alt;
+        viewer.showModal();
+      });
+      gallery.append(photo);
     }
   }
-  main.append(gallery);
+  main.append(gallery, viewer);
   content.replaceChildren(main);
 }
 fetch("../projects.json", { cache: "no-store" })
