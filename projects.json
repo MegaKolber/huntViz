@@ -1,5 +1,67 @@
 [
   {
+    "id": "fabrications/magical_museum",
+    "category": "fabrications",
+    "title": "Magical Museum",
+    "year": "2026",
+    "cover": "projects/fabrications/magical_museum/cover.JPG",
+    "description": "children's book and pedestal filler text",
+    "media": [
+      {
+        "src": "projects/fabrications/magical_museum/20260930_134533.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/20261119_222506.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/20261202_144540.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/20261202_161223.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/4b8cb055-d9fe-4fc7-bada-2d04f5c5d407.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_20261213_172059.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_20261213_172104.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_3894.JPG",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_3900.JPG",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_3901.JPG",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_6981.jpeg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/IMG_6982.jpeg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/magical_museum/cover.JPG",
+        "type": "image"
+      }
+    ]
+  },
+  {
     "id": "fabrications/ice_cream",
     "category": "fabrications",
     "title": "Ice Cream Prop",
