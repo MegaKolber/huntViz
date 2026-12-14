@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=blueprintspread2">
-  <script src="projects.js?v=blueprintspread2" defer></script>
+  <link rel="stylesheet" href="projects.css?v=draftingwall1">
+  <script src="projects.js?v=draftingwall1" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -171,9 +171,24 @@ body[data-theme="fabrications"] .project-detail .project-media > .media-frame,.m
 .draft-image-mount{position:relative;padding:12px 5px 3px 12px;background-image:repeating-linear-gradient(90deg,#9abed0 0 1px,transparent 1px 9px),repeating-linear-gradient(0deg,#9abed0 0 1px,transparent 1px 9px);background-size:calc(100% - 17px) 5px,5px calc(100% - 15px);background-position:12px 2px,2px 12px;background-repeat:no-repeat;}
 .draft-image-mount > img,.draft-image-mount > .gallery-photo,.draft-image-mount > video{display:block;margin:0;}
 .photo-viewer .enlarged-frame[data-kind="fabrications"]{padding:10px;}
+body[data-theme="fabrications"]::before,body[data-theme="fabrications"]::after{display:none;}
+html:has(body[data-theme="fabrications"]){background:#102a3b;}
+body[data-theme="fabrications"]{background-color:transparent;}
+.drafting-wall{display:none;}
+body[data-theme="fabrications"] .drafting-wall{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.drafting-wall::before,.drafting-wall::after{content:"";position:absolute;width:clamp(320px,55vw,950px);height:110vh;background-repeat:no-repeat;background-position:center;background-size:contain;filter:brightness(0);opacity:.24;}
+.drafting-wall::before{left:-20vw;top:-17vh;background-image:url('../assets/t1.png');transform:rotate(-22deg);}
+.drafting-wall::after{right:-20vw;bottom:-22vh;background-image:url('../assets/t93.png');transform:rotate(19deg);}
+.drafting-wall svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18;}
+body[data-theme="fabrications"] .project-heading{border:1px solid #9abed0;border-left:5px solid #9abed0;background:#102a3bd9;padding:16px 20px;margin-bottom:0;}
+body[data-theme="fabrications"] .project-heading .section-code{border-bottom:1px solid #9abed077;padding-bottom:8px;margin-bottom:12px;}
+body[data-theme="fabrications"] .project-description{max-width:none;border:1px solid #9abed088;background:#102a3bd9;padding:20px;margin-top:12px;position:relative;}
+body[data-theme="fabrications"] .project-description::before{content:"PROJECT NOTES / DOCUMENTATION";display:block;font:.7rem ui-monospace,monospace;letter-spacing:.12em;color:#9abed0;border-bottom:1px solid #9abed055;padding-bottom:8px;margin-bottom:12px;}
+
 </style>
 </head>
 <body class="collection-page">
+<div class="drafting-wall" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#b5d5e6" stroke-width="1.2"><circle cx="230" cy="310" r="245"/><circle cx="230" cy="310" r="210" stroke-dasharray="9 7"/><path d="M-50 310H510 M230 25V595 M55 135L405 485 M55 485L405 135"/><circle cx="1170" cy="690" r="320"/><circle cx="1170" cy="690" r="285" stroke-dasharray="10 8"/><path d="M820 690H1520 M1170 340V1040 M920 440L1420 940 M920 940L1420 440"/><path d="M680 90Q800 30 920 110 M680 90l18 -2 -8 -15 M540 760q30 -20 60 0t60 0t60 0"/></svg></div>
   <header class="collection-header">
     <a href="../index.html">← HUNT YOUR VIZION</a>
     <h1 id="pageTitle">PROJECTS</h1>
