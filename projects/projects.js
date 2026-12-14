@@ -92,6 +92,7 @@ function detail(project) {
   if (project.category === "films") arrangeFilm(gallery, project);
   main.append(gallery, viewer);
   content.replaceChildren(main);
+  if (project.category === "fabrications") arrangeBlueprint(gallery);
 }
 fetch("../projects.json", { cache: "no-store" })
   .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
@@ -194,4 +195,52 @@ function arrangeFilm(gallery, project){
   }
  }
  mobile.addEventListener("change",layout);layout();
+}
+
+function arrangeBlueprint(gallery){
+ const frames=[...gallery.children];
+ if(!frames.length)return;
+ gallery.classList.add("blueprint-spread");
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ svg.classList.add("blueprint-sketch");svg.setAttribute("aria-hidden","true");gallery.prepend(svg);
+ const angles=[-2,1.4,-1,2.1,0.6,-1.7];
+ frames.forEach((f,i)=>{f.style.setProperty("--draft-angle",angles[i%angles.length]+"deg");});
+ function draw(){
+  const w=gallery.clientWidth, mobile=w<540;
+  const cols=mobile?2:3,gap=mobile?22:48,unit=(w-gap*(cols+1))/cols;
+  if(unit<=0)return;
+  const heights=Array(cols).fill(30);
+  const order=mobile?[0,1]:[1,0,2];
+  const positions=[];
+  frames.forEach((f,i)=>{
+   const col=i<cols?order[i]:heights.indexOf(Math.min(...heights));
+   const width=unit*(.88+((i*7)%5)*.03);
+   f.style.width=width+"px";
+   const x=gap+col*(unit+gap)+(unit-width)/2;
+   const y=heights[col]+(i<cols?(col===Math.floor(cols/2)?0:24+col*12):((i*13)%19));
+   f.style.left=x+"px";f.style.top=y+"px";
+   const h=f.offsetHeight;
+   heights[col]=y+h+gap;
+   positions.push({x,y,w:width,h});
+  });
+  const height=Math.max(...heights)+20;
+  gallery.style.height=height+"px";
+  svg.setAttribute("viewBox","0 0 "+w+" "+height);svg.replaceChildren();
+  function line(d,cls=""){const p=document.createElementNS(ns,"path");p.setAttribute("d",d);if(cls)p.setAttribute("class",cls);svg.append(p);}
+  positions.forEach((a,i)=>{
+   if(i>0){
+    const b=positions[i-1],x=a.x+a.w/2,y=a.y+a.h/2,xx=b.x+b.w/2,yy=b.y+b.h/2;
+    const bend=(i%2?1:-1)*35;
+    line("M "+xx+" "+yy+" Q "+((x+xx)/2+bend)+" "+((y+yy)/2-bend)+" "+x+" "+y,"draft-connector");
+    const sx=a.x-12,sy=a.y+a.h*.65;
+    line("M "+(sx-17)+" "+(sy-12)+" Q "+(sx-9)+" "+(sy-2)+" "+sx+" "+sy+" l -8 -1 M "+sx+" "+sy+" l -3 -8");
+   }
+   const x=a.x+a.w*.35,y=a.y+a.h+13;
+   line("M "+x+" "+y+" q 8 -5 15 0 t 15 0 t 15 0");
+   line("M "+(a.x-9)+" "+(a.y+8)+" l -7 0 m 3.5 -3.5 v 7");
+   if(i%2===0)line("M "+(a.x+a.w*.65)+" "+(a.y-12)+" q 16 -12 32 -2 m -7 -5 l 7 5 -8 3");
+  });
+ }
+ let queued=false;function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();});}}
+ const observer=new ResizeObserver(queue);frames.forEach(f=>observer.observe(f));window.addEventListener("resize",queue);queue();
 }

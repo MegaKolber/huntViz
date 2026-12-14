@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=coverfocus1">
-  <script src="projects.js?v=coverfocus1" defer></script>
+  <link rel="stylesheet" href="projects.css?v=blueprintspread1">
+  <script src="projects.js?v=blueprintspread1" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -151,6 +151,16 @@ body[data-theme="films"] .project-detail .project-media > .film-row{display:bloc
 .film-tail .film-filler{overflow:hidden;}
 @media(max-width:760px){.film-tail{width:400%;}.film-center > .media-frame,.film-filler{padding-left:5px;padding-right:5px;}}
 body[data-theme="interacts"] .photo-viewer .enlarged-frame{transform:none!important;transition:none!important;--frame-alpha:1;}
+
+/* Drafting-table layout: measured, staggered placements with sketch marks. */
+body[data-theme="fabrications"]{isolation:isolate;}
+body[data-theme="fabrications"] .project-detail .project-media.blueprint-spread{position:relative;display:block;columns:auto;overflow:visible;min-height:120px;}
+body[data-theme="fabrications"] .blueprint-spread > .media-frame{position:absolute;display:block;margin:0;transform:rotate(var(--draft-angle,0deg));z-index:1;box-shadow:3px 5px 0 #061a2855;}
+body[data-theme="fabrications"] .blueprint-spread > .media-frame:hover{z-index:2;}
+body[data-theme="fabrications"] .blueprint-spread > .blueprint-sketch{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:visible;pointer-events:none;z-index:0;}
+.blueprint-sketch path{fill:none;stroke:#c4dbe3;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.58;}
+.blueprint-sketch .draft-connector{stroke-width:1.7;stroke-dasharray:7 3 15 2;opacity:.45;}
+@media(prefers-reduced-motion:reduce){body[data-theme="fabrications"] .blueprint-spread > .media-frame{transform:none;}}
 </style>
 </head>
 <body class="collection-page">
