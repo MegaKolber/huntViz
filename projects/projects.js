@@ -126,17 +126,18 @@ function activateBoard(){
  function draw(){
   svg.replaceChildren();traces=[];
   const w=document.documentElement.clientWidth,h=Math.ceil(Math.max(document.querySelector("#projectContent").getBoundingClientRect().bottom+scrollY+40,innerHeight));
-  svg.setAttribute("viewBox","0 0 "+w+" "+h);board.style.height=h+"px";svg.style.height=h+"px";
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);board.style.height=h+"px";board.style.width=w+"px";svg.style.width=w+"px";svg.style.height=h+"px";
   nodes.forEach((node,i)=>{
    const r=node.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+scrollY+r.height/2;
-   const side=i%2===0?-1:1;
-   const offPage=i%4<2;
-   const rail=offPage?(side<0?-8:w+8):Math.max(12,Math.min(w-12,x+side*(r.width/2+38+(i%3)*14)));
-   const elbow=Math.max(12,y-r.height/2-12-(i%3)*8);
-   const bend=Math.max(8,Math.min(w-8,x+side*(r.width/2+10)));
-   const startY=Math.max(12,elbow-32-(i%4)*17);
-   const jog=elbow+(i%2?22:-18);
-   const d="M "+rail+" "+startY+" H "+bend+" V "+jog+" H "+(x+side*18)+" V "+elbow+" H "+x+" V "+y;
+   const side=x<w/2?-1:1;
+   const offPage=i%2===0;
+   const edge=x+side*r.width/2;
+   const bend=Math.max(8,Math.min(w-8,edge+side*(8+(i%3)*4)));
+   const rail=offPage?(side<0?-8:w+8):Math.max(12,Math.min(w-12,bend+side*(25+(i%3)*12)));
+   const startY=y+(i%3-1)*Math.min(45,r.height/4);
+   const jog=startY+(i%2?1:-1)*Math.min(35,r.height/5);
+   const mid=bend+(rail-bend)*.45;
+   const d="M "+rail+" "+startY+" H "+mid+" V "+jog+" H "+bend+" V "+y+" H "+x;
    const path=document.createElementNS(ns,"path");path.setAttribute("d",d);path.setAttribute("class","board-trace");svg.append(path);
    const pulse=document.createElementNS(ns,"path");pulse.setAttribute("d",d);pulse.setAttribute("class","board-pulse");svg.append(pulse);
    const dot=document.createElementNS(ns,"circle");dot.setAttribute("cx",rail);dot.setAttribute("cy",startY);dot.setAttribute("r","6");dot.setAttribute("class","board-pad");if(!offPage)svg.append(dot);
