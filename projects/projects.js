@@ -60,6 +60,7 @@ function detail(project) {
   const large = element("img");
   const enlarged = frame(large, project.category, 0);
   enlarged.classList.add("enlarged-frame");
+  if(project.category==="films"){const finder=element("div","film-viewfinder");finder.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)finder.append(element("i"));enlarged.append(finder);}
   if(project.category==="films"){const brackets=element("div","focus-brackets");brackets.setAttribute("aria-hidden","true");enlarged.append(brackets);}
   viewer.append(close, enlarged);
   close.addEventListener("click", () => viewer.close());
@@ -196,7 +197,34 @@ function arrangeFilm(gallery, project){
    strip.append(left,center,right);row.append(strip);gallery.append(row);
   }
  }
- mobile.addEventListener("change",layout);layout();
+ mobile.addEventListener("change",()=>{layout();queue();});layout();
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ let pointer=null,pending=false;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function update(){
+ pending=false;
+ const vh=innerHeight,vw=document.documentElement.clientWidth,max=Math.max(0,document.documentElement.scrollHeight-vh),y=clamp(scrollY,0,max);
+ gallery.querySelectorAll(".film-row").forEach((row,i)=>{
+ const r=row.getBoundingClientRect(),strip=row.firstElementChild,c=r.top+y+r.height/2;
+ const start=clamp(c-vh,0,max),end=clamp(c,0,max),mid=clamp(c-vh/2,start,end);
+ let p=end>start?clamp((y-start)/(end-start),0,1):.5;
+ if(mid>start&&mid<end)p=y<=mid?.5*(y-start)/(mid-start):.5+.5*(y-mid)/(end-mid);
+ p=clamp(p,0,1);
+ const safe=14+Math.abs(Math.sin(parseFloat(strip.style.getPropertyValue("--strip-angle"))*Math.PI/180))*r.height/2;
+ const l=safe-r.left,b=vw-safe-r.right;
+ strip.style.setProperty("--film-shift",(reduced.matches||!max||b<l?0:l+(b-l)*(i%2?1-p:p))+"px");
+ });
+ gallery.querySelectorAll(".film-filler img").forEach(img=>{
+ const r=img.getBoundingClientRect(),d=pointer?Math.hypot(Math.max(r.left-pointer.x,0,pointer.x-r.right),Math.max(r.top-pointer.y,0,pointer.y-r.bottom)):Infinity;
+ img.style.setProperty("--spot",String(.32+.68*Math.max(0,1-d/180)));
+ });
+ }
+ function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}
+ addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);
+ document.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){pointer={x:e.clientX,y:e.clientY};queue();}},{passive:true});
+ document.documentElement.addEventListener("pointerleave",()=>{pointer=null;queue();});
+ window.addEventListener("blur",()=>{pointer=null;queue();});
+ new ResizeObserver(queue).observe(gallery);queue();
 }
 
 function arrangeBlueprint(gallery){
