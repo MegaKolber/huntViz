@@ -49,7 +49,8 @@ def build():
                 raise ValueError(f"{info}: cover '{cover}' was not found")
             if not cover:
                 images = [f for f in media if f.suffix.lower() in IMAGE_EXTS]
-                cover = images[0].name if images else ""
+                preferred = next((f for f in images if f.stem.lower() == "cover"), None)
+                cover = preferred.name if preferred else (images[0].name if images else "")
             base = folder.relative_to(ROOT).as_posix()
             projects.append({
                 "id": f"{category}/{folder.name}",
@@ -57,6 +58,7 @@ def build():
                 "title": meta["title"],
                 "year": meta.get("year", ""),
                 "cover": f"{base}/{cover}" if cover else "",
+                "focal_point": meta.get("focal_point", "50% 50%"),
                 "description": description,
                 "media": [{"src": f"{base}/{f.name}", "type": "video" if f.suffix.lower() in VIDEO_EXTS else "image"} for f in media],
             })

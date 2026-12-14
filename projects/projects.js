@@ -32,6 +32,8 @@ function card(project) {
   if (project.cover) {
     const image = element("img");
     image.src = path(project.cover);
+    const focal = project.focal_point || "50% 50%";
+    if (/^(?:100|[0-9]{1,2})(?:\.\d+)?%\s+(?:100|[0-9]{1,2})(?:\.\d+)?%$/.test(focal)) image.style.objectPosition = focal;
     image.alt = "";
     image.loading = "lazy";
     link.append(image);
