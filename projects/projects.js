@@ -13,8 +13,30 @@ function element(tag, className, text) {
   return node;
 }
 function path(src) { return "../" + src.split("/").map(encodeURIComponent).join("/"); }
+function theme(category) {
+  document.body.dataset.theme = categoryNames[category] ? category : "all";
+}
+function frame(media, category, index) {
+  const node = element("figure", "media-frame");
+  node.dataset.kind = category;
+  node.append(media);
+  const number = String(index + 1).padStart(2, "0");
+  const prefix = {fabrications:"FIG.", films:"FRAME", interacts:"DATA"}[category] || "IMAGE";
+  node.append(element("figcaption", "frame-label", prefix + " " + number));
+  if (category === "interacts") {
+    node.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const rect = node.getBoundingClientRect();
+      node.style.setProperty("--rx", ((.5-(event.clientY-rect.top)/rect.height)*8)+"deg");
+      node.style.setProperty("--ry", (((event.clientX-rect.left)/rect.width-.5)*8)+"deg");
+    });
+    node.addEventListener("pointerleave", () => {node.style.removeProperty("--rx");node.style.removeProperty("--ry");});
+  }
+  return node;
+}
 function card(project) {
   const link = element("a", "project-card");
+  link.dataset.kind = project.category;
   link.href = "?project=" + encodeURIComponent(project.id);
   if (project.cover) {
     const image = element("img");
@@ -28,14 +50,18 @@ function card(project) {
   return link;
 }
 function detail(project) {
+  theme(project.category);
   title.textContent = categoryNames[project.category].toUpperCase();
   document.title = project.title + " | Hunt Your Vizion";
   const main = element("article", "project-detail");
   const back = element("a", "back-link", "← Back to " + categoryNames[project.category]);
   back.href = "?category=" + encodeURIComponent(project.category);
-  main.append(back, element("h2", "", project.title));
+  const heading = element("header", "project-heading");
+  heading.append(element("p", "section-code", {fabrications:"WORKSHOP / PROJECT FILE",films:"SCREENING ROOM / PRODUCTION FILE",interacts:"SYSTEM / PROJECT DATA"}[project.category] || "PROJECT FILE"), element("h2", "", project.title));
+  main.append(back, heading);
   if (project.year) main.append(element("p", "project-year", project.year));
   if (project.description) main.append(element("p", "project-description", project.description));
+  main.append(element("h3", "gallery-heading", {fabrications:"Documentation / Figure index",films:"Production / Frame archive",interacts:"Media / Visual data"}[project.category] || "Documentation"));
   const gallery = element("div", "project-media");
   const viewer = element("dialog", "photo-viewer");
   const close = element("button", "", "Close ×");
@@ -51,7 +77,7 @@ function detail(project) {
       video.src = path(media.src);
       video.controls = true;
       video.preload = "metadata";
-      gallery.append(video);
+      gallery.append(frame(video, project.category, gallery.children.length));
     } else {
       const img = element("img");
       img.src = path(media.src);
@@ -66,7 +92,7 @@ function detail(project) {
         large.alt = img.alt;
         viewer.showModal();
       });
-      gallery.append(photo);
+      gallery.append(frame(photo, project.category, gallery.children.length));
     }
   }
   main.append(gallery, viewer);
@@ -82,6 +108,7 @@ fetch("../projects.json", { cache: "no-store" })
       return;
     }
     const selected = categoryNames[category] ? category : "";
+    theme(selected);
     title.textContent = selected ? categoryNames[selected].toUpperCase() : "PROJECTS";
     for (const link of document.querySelectorAll(".collection-header nav a")) {
       const target = new URL(link.href).searchParams.get("category") || "";
