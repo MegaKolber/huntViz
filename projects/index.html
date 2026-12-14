@@ -6,7 +6,7 @@
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="projects.css?v=film-motion1">
-  <script src="projects.js?v=filmreels1" defer></script>
+  <script src="projects.js?v=filmreels2" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -233,6 +233,15 @@ body[data-theme="films"] .project-detail .project-media > .film-row{width:82%;ma
 .photo-viewer[open] .film-viewfinder{animation:finder-in .28s ease-out both;}
 @keyframes finder-in{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
 @media(prefers-reduced-motion:reduce){.photo-viewer[open] .film-viewfinder{animation:none;}}
+
+body[data-theme="films"] .photo-viewer .enlarged-frame{background-image:none;}
+.film-viewfinder-mount{position:relative;width:max-content;max-width:100%;margin:auto;}
+.film-viewfinder{inset:8px;z-index:2;}
+.film-viewfinder i{box-sizing:border-box;width:clamp(16px,4vw,36px);height:clamp(16px,4vw,36px);}
+.film-viewfinder i:nth-child(1){border-top-width:3px;border-left-width:3px;}
+.film-viewfinder i:nth-child(2){border-top-width:3px;border-right-width:3px;}
+.film-viewfinder i:nth-child(3){border-bottom-width:3px;border-left-width:3px;}
+.film-viewfinder i:nth-child(4){border-bottom-width:3px;border-right-width:3px;}
 </style>
 </head>
 <body class="collection-page">
