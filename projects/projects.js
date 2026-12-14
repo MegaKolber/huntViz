@@ -23,15 +23,6 @@ function frame(media, category, index) {
   const number = String(index + 1).padStart(2, "0");
   const prefix = {fabrications:"FIG.", films:"FRAME", interacts:"DATA"}[category] || "IMAGE";
   node.append(element("figcaption", "frame-label", prefix + " " + number));
-  if (category === "interacts") {
-    node.addEventListener("pointermove", event => {
-      if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const rect = node.getBoundingClientRect();
-      node.style.setProperty("--rx", ((.5-(event.clientY-rect.top)/rect.height)*8)+"deg");
-      node.style.setProperty("--ry", (((event.clientX-rect.left)/rect.width-.5)*8)+"deg");
-    });
-    node.addEventListener("pointerleave", () => {node.style.removeProperty("--rx");node.style.removeProperty("--ry");});
-  }
   return node;
 }
 function card(project) {
@@ -105,6 +96,7 @@ fetch("../projects.json", { cache: "no-store" })
       const found = projects.find(p => p.id === projectId);
       if (!found) { content.textContent = "Project not found."; return; }
       detail(found);
+      activateBoard();
       return;
     }
     const selected = categoryNames[category] ? category : "";
@@ -119,5 +111,58 @@ fetch("../projects.json", { cache: "no-store" })
     const grid = element("div", "project-grid");
     filtered.forEach(p => grid.append(card(p)));
     content.replaceChildren(grid);
+    activateBoard();
   })
   .catch(error => { content.textContent = "Couldn't load the project catalog. " + error.message; });
+
+function activateBoard(){
+ if(document.body.dataset.theme!=="interacts") return;
+ const board=element("div","circuit-board"); board.setAttribute("aria-hidden","true");
+ const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+ board.append(svg); document.body.prepend(board);
+ const panel=element("div","board-controls");
+ const power=element("button","board-switch","LIGHTS ON");power.type="button";power.setAttribute("aria-pressed","true");
+ const label=element("label","board-dial","RESPONSE ");
+ const dial=element("input");dial.type="range";dial.min="0";dial.max="100";dial.value="75";dial.setAttribute("aria-label","Mouse response intensity");label.append(dial);
+ panel.append(element("span","board-status","● SYSTEM ONLINE"),power,label);
+ document.querySelector(".collection-header").append(panel);
+ let enabled=true, pointer=null, pending=false, traces=[];
+ const nodes=[...document.querySelectorAll('.media-frame[data-kind="interacts"],.project-card[data-kind="interacts"]')];
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ function draw(){
+  svg.replaceChildren();traces=[];
+  const w=document.documentElement.clientWidth,h=Math.max(document.body.scrollHeight,innerHeight);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.style.height=h+"px";
+  nodes.forEach((node,i)=>{
+   const r=node.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+scrollY+r.height/2;
+   const rail=i%2? w-12:12, elbow=y-18-(i%3)*8;
+   const d="M "+rail+" 0 V "+elbow+" H "+x+" V "+y;
+   const path=document.createElementNS(ns,"path");path.setAttribute("d",d);path.setAttribute("class","board-trace");svg.append(path);
+   const pulse=document.createElementNS(ns,"path");pulse.setAttribute("d",d);pulse.setAttribute("class","board-pulse");svg.append(pulse);
+   const dot=document.createElementNS(ns,"circle");dot.setAttribute("cx",rail);dot.setAttribute("cy",elbow);dot.setAttribute("r","4");dot.setAttribute("class","board-pad");svg.append(dot);
+   traces.push({node,path,pulse});
+  });
+ }
+ function update(){
+  pending=false;
+  const strength=enabled&&!reduced.matches?Number(dial.value)/100:0;
+  const measurements=nodes.map(node=>{const r=node.getBoundingClientRect();return {node,dx:pointer?pointer.x-r.left-r.width/2:0,dy:pointer?pointer.y-r.top-r.height/2:0};});
+  measurements.forEach(({node,dx,dy},i)=>{
+   const proximity=pointer?Math.max(0,1-Math.hypot(dx,dy)/330)*strength:0;
+   node.style.setProperty("--activity",proximity.toFixed(3));
+   node.style.setProperty("--rx",(-dy/330*20*proximity)+"deg");
+   node.style.setProperty("--ry",(dx/330*20*proximity)+"deg");
+   node.style.setProperty("--lift",(-12*proximity)+"px");
+   if(traces[i])traces[i].pulse.style.opacity=String(proximity);
+  });
+ }
+ function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}
+ document.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){pointer={x:e.clientX,y:e.clientY};queue();}},{passive:true});
+ document.documentElement.addEventListener("pointerleave",()=>{pointer=null;queue();});
+ window.addEventListener("blur",()=>{pointer=null;queue();});
+ window.addEventListener("scroll",queue,{passive:true});
+ power.addEventListener("click",()=>{enabled=!enabled;document.body.classList.toggle("board-off",!enabled);power.textContent=enabled?"LIGHTS ON":"LIGHTS OFF";power.setAttribute("aria-pressed",String(enabled));queue();});
+ dial.addEventListener("input",queue);
+ let layoutPending=false;function layout(){if(!layoutPending){layoutPending=true;requestAnimationFrame(()=>{layoutPending=false;draw();queue();});}}
+ const observer=new ResizeObserver(layout);observer.observe(document.body);nodes.forEach(n=>observer.observe(n));window.addEventListener("resize",layout);layout();
+}
