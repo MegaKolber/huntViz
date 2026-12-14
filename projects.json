@@ -98,5 +98,59 @@
         "type": "image"
       }
     ]
+  },
+  {
+    "id": "films/heist",
+    "category": "films",
+    "title": "Heist",
+    "year": "2025",
+    "cover": "",
+    "description": "A short film project.",
+    "media": []
+  },
+  {
+    "id": "interacts/welcome_to_the_bathroom",
+    "category": "interacts",
+    "title": "Welcome to the Bathroom (Game)",
+    "year": "",
+    "cover": "",
+    "description": "An interactive adaptation of the original short film, built in Google Slides as a choose-your-own-adventure experience. Audience decisions lead through branching narrative pathways and different outcomes.",
+    "media": []
+  },
+  {
+    "id": "films/welcome_to_the_bathroom",
+    "category": "films",
+    "title": "Welcome to the Bathroom (Film)",
+    "year": "",
+    "cover": "",
+    "description": "The original short film that served as the foundation for the interactive narrative adaptation, Welcome to the Bathroom (Game).",
+    "media": []
+  },
+  {
+    "id": "fabrications/steelhead",
+    "category": "fabrications",
+    "title": "Steelhead Trout",
+    "year": "",
+    "cover": "",
+    "description": "A steel sculpture inspired by a steelhead trout.",
+    "media": []
+  },
+  {
+    "id": "films/remote_correspondent",
+    "category": "films",
+    "title": "Remote Correspondent",
+    "year": "",
+    "cover": "",
+    "description": "A video essay about video essays, created for History of Emerging Media Arts. Filmed during a spring-break trip through Chicago, Niagara Falls, and Toronto, the project uses editing to connect a single presenter across multiple locations in a coordinated field report.",
+    "media": []
+  },
+  {
+    "id": "fabrications/owl",
+    "category": "fabrications",
+    "title": "Giant Wall Owl",
+    "year": "",
+    "cover": "",
+    "description": "A large owl fabrication designed to be displayed on a wall.",
+    "media": []
   }
 ]
