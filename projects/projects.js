@@ -151,9 +151,9 @@ function activateBoard(){
   measurements.forEach(({node,dx,dy},i)=>{
    const proximity=pointer?Math.max(0,1-Math.hypot(dx,dy)/330)*strength:0;
    node.style.setProperty("--activity",proximity.toFixed(3));
-   node.style.setProperty("--rx",(-dy/330*20*proximity)+"deg");
-   node.style.setProperty("--ry",(dx/330*20*proximity)+"deg");
-   node.style.setProperty("--lift",(-12*proximity)+"px");
+   node.style.setProperty("--rx",(-dy/330*65*proximity)+"deg");
+   node.style.setProperty("--ry",(dx/330*65*proximity)+"deg");
+   node.style.setProperty("--lift",(-20*proximity)+"px");
    if(traces[i])traces[i].pulse.style.opacity=String(proximity);
   });
  }
