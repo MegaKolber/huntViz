@@ -207,15 +207,12 @@ function arrangeFilm(gallery, project){
  const vh=innerHeight,vw=document.documentElement.clientWidth,max=Math.max(0,document.documentElement.scrollHeight-vh),y=clamp(scrollY,0,max);
  gallery.querySelectorAll(".film-row").forEach((row,i)=>{
  const r=row.getBoundingClientRect(),strip=row.firstElementChild,c=r.top+y+r.height/2;
- const lead=mobile.matches?0:r.height/2+vh*.55;
- const start=clamp(c-vh-lead,0,max),end=clamp(c+lead,0,max),mid=clamp(c-vh/2,start,end);
- let p=end>start?clamp((y-start)/(end-start),0,1):.5;
- if(mid>start&&mid<end)p=y<=mid?.5*(y-start)/(mid-start):.5+.5*(y-mid)/(end-mid);
- p=clamp(p,0,1);
+ const start=clamp(c-r.height/2-vh,0,max),end=clamp(c+r.height/2,0,max);
+ const p=end>start?clamp((y-start)/(end-start),0,1):.5;
  const safe=14+Math.abs(Math.sin(parseFloat(strip.style.getPropertyValue("--strip-angle"))*Math.PI/180))*r.height/2;
  const edgeLeft=safe-r.left,edgeRight=vw-safe-r.right;
  const inset=mobile.matches?0:Math.max(0,edgeRight-edgeLeft)*.1;
- const limit=Math.min(32,vw*.025);
+ const limit=Math.min(64,vw*.05);
  const l=mobile.matches?edgeLeft+inset:Math.max(edgeLeft,-limit),b=mobile.matches?edgeRight-inset:Math.min(edgeRight,limit);
  strip.style.setProperty("--film-shift",(reduced.matches||!max||b<l?0:l+(b-l)*(i%2?1-p:p))+"px");
  });
