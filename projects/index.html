@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=grid3">
-  <script src="projects.js?v=grid3" defer></script>
+  <link rel="stylesheet" href="projects.css?v=masonry4">
+  <script src="projects.js?v=masonry4" defer></script>
 <style>
-.project-detail .project-media { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; columns:auto; }
-.project-detail .project-media > * { width:100%; min-width:0; margin:0; aspect-ratio:4/3; overflow:hidden; }
-.project-detail .project-media img { display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; }
-.project-detail .project-media video { object-fit:contain; }
-@media(max-width:760px){.project-detail .project-media{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.project-detail .project-media { display:block; columns:3; column-gap:14px; }
+.project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
+.project-detail .project-media img { display:block; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
+.project-detail .project-media video { height:auto; object-fit:contain; }
+@media(max-width:760px){.project-detail .project-media{columns:2;}}
+@media(max-width:420px){.project-detail .project-media{columns:1;}}
 </style>
 </head>
 <body class="collection-page">
