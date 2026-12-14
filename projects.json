@@ -131,9 +131,30 @@
     "category": "fabrications",
     "title": "Steelhead Trout",
     "year": "",
-    "cover": "",
+    "cover": "projects/fabrications/steelhead/20261008_161533.jpg",
     "description": "A steel sculpture inspired by a steelhead trout.",
-    "media": []
+    "media": [
+      {
+        "src": "projects/fabrications/steelhead/20261008_161533.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/steelhead/20261008_161556.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/steelhead/20261008_162138.jpg",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/steelhead/SteelheadTrout_side.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/fabrications/steelhead/SteelheadTrout_splash.png",
+        "type": "image"
+      }
+    ]
   },
   {
     "id": "films/remote_correspondent",
