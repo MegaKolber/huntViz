@@ -19,7 +19,7 @@ function theme(category) {
 function frame(media, category, index) {
   const node = element("figure", "media-frame");
   node.dataset.kind = category;
-  node.append(media);
+  if(category==="fabrications"){const mount=element("div","draft-image-mount");mount.append(media);node.append(mount);}else node.append(media);
   const number = String(index + 1).padStart(2, "0");
   const prefix = {fabrications:"FIG.", films:"FRAME", interacts:"DATA"}[category] || "IMAGE";
   node.append(element("figcaption", "frame-label", prefix + " " + number));
@@ -36,8 +36,8 @@ function card(project) {
     if (/^(?:100|[0-9]{1,2})(?:\.\d+)?%\s+(?:100|[0-9]{1,2})(?:\.\d+)?%$/.test(focal)) image.style.objectPosition = focal;
     image.alt = "";
     image.loading = "lazy";
-    link.append(image);
-  } else link.append(element("div", "project-placeholder"));
+    if(project.category==="fabrications"){const mount=element("div","draft-image-mount");mount.append(image);link.append(mount);}else link.append(image);
+  } else {const placeholder=element("div","project-placeholder");if(project.category==="fabrications"){const mount=element("div","draft-image-mount");mount.append(placeholder);link.append(mount);}else link.append(placeholder);}
   link.append(element("h2", "", project.title));
   link.append(element("p", "", [categoryNames[project.category], project.year].filter(Boolean).join(" · ")));
   return link;
@@ -83,7 +83,7 @@ function detail(project) {
       photo.addEventListener("click", () => {
         large.src = img.src;
         large.alt = img.alt;
-        enlarged.querySelector(".frame-label").textContent = photo.parentElement.querySelector(".frame-label").textContent;
+        enlarged.querySelector(".frame-label").textContent = photo.closest(".media-frame").querySelector(".frame-label").textContent;
         viewer.showModal();
       });
       gallery.append(frame(photo, project.category, gallery.children.length));

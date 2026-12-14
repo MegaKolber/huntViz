@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=blueprintspread1">
-  <script src="projects.js?v=blueprintspread1" defer></script>
+  <link rel="stylesheet" href="projects.css?v=blueprintspread2">
+  <script src="projects.js?v=blueprintspread2" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -161,6 +161,16 @@ body[data-theme="fabrications"] .blueprint-spread > .blueprint-sketch{position:a
 .blueprint-sketch path{fill:none;stroke:#c4dbe3;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.58;}
 .blueprint-sketch .draft-connector{stroke-width:1.7;stroke-dasharray:7 3 15 2;opacity:.45;}
 @media(prefers-reduced-motion:reduce){body[data-theme="fabrications"] .blueprint-spread > .media-frame{transform:none;}}
+
+/* Visible workshop silhouettes, independent of the content stacking context. */
+body[data-theme="fabrications"]::before,body[data-theme="fabrications"]::after{z-index:0;opacity:.36;filter:brightness(0);width:clamp(75px,14vw,220px);height:65vh;top:20%;background-size:contain;}
+body[data-theme="fabrications"] > .collection-header,body[data-theme="fabrications"] > #projectContent{position:relative;z-index:1;}
+/* Drafting rulers follow only the image mount, never its caption. */
+.media-frame[data-kind="fabrications"],.project-card[data-kind="fabrications"]{background-image:none;}
+body[data-theme="fabrications"] .project-detail .project-media > .media-frame,.media-frame[data-kind="fabrications"],.project-card[data-kind="fabrications"]{padding:10px;}
+.draft-image-mount{position:relative;padding:12px 5px 3px 12px;background-image:repeating-linear-gradient(90deg,#9abed0 0 1px,transparent 1px 9px),repeating-linear-gradient(0deg,#9abed0 0 1px,transparent 1px 9px);background-size:calc(100% - 17px) 5px,5px calc(100% - 15px);background-position:12px 2px,2px 12px;background-repeat:no-repeat;}
+.draft-image-mount > img,.draft-image-mount > .gallery-photo,.draft-image-mount > video{display:block;margin:0;}
+.photo-viewer .enlarged-frame[data-kind="fabrications"]{padding:10px;}
 </style>
 </head>
 <body class="collection-page">
