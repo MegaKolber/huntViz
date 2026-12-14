@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=masonry4">
-  <script src="projects.js?v=masonry4" defer></script>
+  <link rel="stylesheet" href="projects.css?v=masonry5">
+  <script src="projects.js?v=masonry5" defer></script>
 <style>
-.project-detail .project-media { display:block; columns:3; column-gap:14px; }
+.project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
 .project-detail .project-media img { display:block; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 .project-detail .project-media video { height:auto; object-fit:contain; }
 @media(max-width:760px){.project-detail .project-media{columns:2;}}
-@media(max-width:420px){.project-detail .project-media{columns:1;}}
+@media(max-width:420px){.project-detail .project-media{columns:2;column-gap:8px;}.project-detail .project-media > *{margin-bottom:8px;}}
+@media(max-width:600px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;}.project-card{min-width:0;}.project-card h2{font-size:1rem;overflow-wrap:anywhere;}}
 </style>
 </head>
 <body class="collection-page">
