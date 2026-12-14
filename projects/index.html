@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=themedframes1">
-  <script src="projects.js?v=themedframes1" defer></script>
+  <link rel="stylesheet" href="projects.css?v=filmstrip2">
+  <script src="projects.js?v=filmstrip2" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -133,6 +133,24 @@ body[data-theme="interacts"] .media-frame .frame-label::after{content:"";float:r
 .photo-viewer .enlarged-frame .frame-label{margin-top:8px;}
 .photo-viewer button{z-index:2;}
 
+
+/* Angled, edge-to-edge film strips with decorative repeated stills. */
+body[data-theme="films"] .project-detail .project-media{display:block;columns:auto;overflow:visible;}
+body[data-theme="films"] .project-detail .project-media > .film-row{display:block;overflow:visible;margin:clamp(35px,6vw,85px) 0;break-inside:avoid;}
+.film-strip{position:relative;transform:rotate(var(--strip-angle));background:#090909;}
+.film-center{display:grid;grid-template-columns:repeat(var(--film-count),minmax(0,1fr));align-items:stretch;position:relative;z-index:1;}
+.film-center > .media-frame,.film-filler{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;margin:0;padding:25px 8px 28px;background:#090909;border:0;border-right:1px solid #615747;border-radius:0;}
+.film-center > .media-frame::before,.film-center > .media-frame::after,.film-filler::before,.film-filler::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 5px,#b6aa94 5px 15px,transparent 15px 20px);pointer-events:none;}
+.film-center > .media-frame::before,.film-filler::before{top:7px;}
+.film-center > .media-frame::after,.film-filler::after{bottom:7px;}
+.film-center .gallery-photo{background:#141414;}
+.film-center .gallery-photo img,.film-filler img{width:100%;aspect-ratio:3/2;object-fit:contain!important;background:#141414;}
+.film-filler img{filter:brightness(.32);pointer-events:none;}
+.film-tail{position:absolute;top:0;bottom:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:200%;pointer-events:none;}
+.film-tail-left{right:100%;}.film-tail-right{left:100%;}
+.film-tail .film-filler{overflow:hidden;}
+@media(max-width:760px){.film-tail{width:400%;}.film-center > .media-frame,.film-filler{padding-left:5px;padding-right:5px;}}
+body[data-theme="interacts"] .photo-viewer .enlarged-frame{transform:none!important;transition:none!important;--frame-alpha:1;}
 </style>
 </head>
 <body class="collection-page">
