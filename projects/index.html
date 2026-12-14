@@ -6,7 +6,7 @@
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="projects.css?v=film-motion1">
-  <script src="projects.js?v=film-motion1" defer></script>
+  <script src="projects.js?v=filmreels1" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -220,7 +220,20 @@ body[data-theme="films"] .photo-viewer .enlarged-frame{background-image:linear-g
 body[data-theme="films"] .photo-viewer[open] .enlarged-frame{animation:film-focus .24s ease-out;}
 @keyframes film-focus{from{opacity:.45;scale:.98;}to{opacity:1;scale:1;}}
 @media(prefers-reduced-motion:reduce){body[data-theme="films"] .photo-viewer[open] .enlarged-frame{animation:none;}}
-.focus-brackets{position:absolute;inset:32px 17px 48px;pointer-events:none;z-index:3;background:linear-gradient(#fff,#fff) left top/18px 2px,linear-gradient(#fff,#fff) left top/2px 18px,linear-gradient(#fff,#fff) right top/18px 2px,linear-gradient(#fff,#fff) right top/2px 18px,linear-gradient(#fff,#fff) left bottom/18px 2px,linear-gradient(#fff,#fff) left bottom/2px 18px,linear-gradient(#fff,#fff) right bottom/18px 2px,linear-gradient(#fff,#fff) right bottom/2px 18px;background-repeat:no-repeat;filter:drop-shadow(0 1px 2px #000);}</style>
+.focus-brackets{position:absolute;inset:32px 17px 48px;pointer-events:none;z-index:3;background:linear-gradient(#fff,#fff) left top/18px 2px,linear-gradient(#fff,#fff) left top/2px 18px,linear-gradient(#fff,#fff) right top/18px 2px,linear-gradient(#fff,#fff) right top/2px 18px,linear-gradient(#fff,#fff) left bottom/18px 2px,linear-gradient(#fff,#fff) left bottom/2px 18px,linear-gradient(#fff,#fff) right bottom/18px 2px,linear-gradient(#fff,#fff) right bottom/2px 18px;background-repeat:no-repeat;filter:drop-shadow(0 1px 2px #000);}
+body[data-theme="films"] .project-detail .project-media > .film-row{width:82%;margin-left:auto;margin-right:auto;}
+.film-strip{transform:translateX(var(--film-shift,0px)) rotate(var(--strip-angle));}
+.film-filler img{filter:brightness(var(--spot,.32));transition:filter 100ms linear;}
+.film-viewfinder{position:absolute;inset:32px 20px 40px;pointer-events:none;}
+.film-viewfinder i{position:absolute;width:clamp(18px,5vw,45px);height:clamp(18px,5vw,45px);border:0 solid white;filter:drop-shadow(0 1px 2px #000);}
+.film-viewfinder i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px;}
+.film-viewfinder i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px;}
+.film-viewfinder i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px;}
+.film-viewfinder i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px;}
+.photo-viewer[open] .film-viewfinder{animation:finder-in .28s ease-out both;}
+@keyframes finder-in{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+@media(prefers-reduced-motion:reduce){.photo-viewer[open] .film-viewfinder{animation:none;}}
+</style>
 </head>
 <body class="collection-page">
 <div class="drafting-wall" aria-hidden="true"><svg class="draft-tools" viewBox="0 0 1440 900" aria-hidden="true"><g transform="translate(100 250) rotate(-30) scale(2.5)"><path d="M-24 -90 L-24 -50 Q-52 -28 -42 8 Q-35 30 -12 36 L-12 210 Q0 230 12 210 L12 36 Q48 22 44 -12 Q42 -37 24 -50 L24 -90 L9 -72 L9 -45 L-9 -45 L-9 -72Z"/></g><g transform="translate(1320 460) rotate(28) scale(2.8)"><path d="M-13 -125 L13 -125 L13 30 L24 48 L24 155 Q24 180 0 180 Q-24 180 -24 155 L-24 48 L-13 30Z"/><path d="M-13 -125 L-8 -150 H8 L13 -125Z"/></g></svg><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#b5d5e6" stroke-width="1.2"><circle cx="230" cy="310" r="245"/><circle cx="230" cy="310" r="210" stroke-dasharray="9 7"/><path d="M-50 310H510 M230 25V595 M55 135L405 485 M55 485L405 135"/><circle cx="1170" cy="690" r="320"/><circle cx="1170" cy="690" r="285" stroke-dasharray="10 8"/><path d="M820 690H1520 M1170 340V1040 M920 440L1420 940 M920 940L1420 440"/><path d="M680 90Q800 30 920 110 M680 90l18 -2 -8 -15 M540 760q30 -20 60 0t60 0t60 0"/></svg></div>
