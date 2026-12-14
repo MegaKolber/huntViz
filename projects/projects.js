@@ -60,7 +60,7 @@ function detail(project) {
   const large = element("img");
   const enlarged = frame(large, project.category, 0);
   enlarged.classList.add("enlarged-frame");
-  if(project.category==="films"){const finder=element("div","film-viewfinder");finder.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)finder.append(element("i"));enlarged.append(finder);}
+  if(project.category==="films"){const finder=element("div","film-viewfinder");finder.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)finder.append(element("i"));const mount=element("div","film-viewfinder-mount");large.replaceWith(mount);mount.append(large,finder);}
   if(project.category==="films"){const brackets=element("div","focus-brackets");brackets.setAttribute("aria-hidden","true");enlarged.append(brackets);}
   viewer.append(close, enlarged);
   close.addEventListener("click", () => viewer.close());
@@ -206,12 +206,15 @@ function arrangeFilm(gallery, project){
  const vh=innerHeight,vw=document.documentElement.clientWidth,max=Math.max(0,document.documentElement.scrollHeight-vh),y=clamp(scrollY,0,max);
  gallery.querySelectorAll(".film-row").forEach((row,i)=>{
  const r=row.getBoundingClientRect(),strip=row.firstElementChild,c=r.top+y+r.height/2;
- const start=clamp(c-vh,0,max),end=clamp(c,0,max),mid=clamp(c-vh/2,start,end);
+ const lead=mobile.matches?0:r.height/2+vh*.08;
+ const start=clamp(c-vh-lead,0,max),end=clamp(c+lead,0,max),mid=clamp(c-vh/2,start,end);
  let p=end>start?clamp((y-start)/(end-start),0,1):.5;
  if(mid>start&&mid<end)p=y<=mid?.5*(y-start)/(mid-start):.5+.5*(y-mid)/(end-mid);
  p=clamp(p,0,1);
  const safe=14+Math.abs(Math.sin(parseFloat(strip.style.getPropertyValue("--strip-angle"))*Math.PI/180))*r.height/2;
- const l=safe-r.left,b=vw-safe-r.right;
+ const edgeLeft=safe-r.left,edgeRight=vw-safe-r.right;
+ const inset=mobile.matches?0:Math.max(0,edgeRight-edgeLeft)*.1;
+ const l=edgeLeft+inset,b=edgeRight-inset;
  strip.style.setProperty("--film-shift",(reduced.matches||!max||b<l?0:l+(b-l)*(i%2?1-p:p))+"px");
  });
  gallery.querySelectorAll(".film-filler img").forEach(img=>{
