@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=controlboard2">
-  <script src="projects.js?v=controlboard2" defer></script>
+  <link rel="stylesheet" href="projects.css?v=controlboard3">
+  <script src="projects.js?v=controlboard3" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -75,6 +75,17 @@ body.board-off .board-pulse{display:none;}
 body[data-theme="interacts"] .circuit-board{position:absolute;top:0;bottom:auto;left:0;right:0;contain:strict;overflow:hidden;z-index:-1;}
 body[data-theme="interacts"] .circuit-board svg{display:block;top:0;pointer-events:none;}
 body[data-theme="interacts"] #projectContent,body[data-theme="interacts"] .collection-header{position:relative;z-index:1;}
+
+/* Shared category header geometry */
+body.collection-page .collection-header{box-sizing:border-box;position:relative;padding:clamp(14px,3vw,25px);border:1px solid var(--cyan-muted);border-radius:6px;box-shadow:inset 0 0 0 4px #0003,0 4px 12px #0005;}
+body[data-theme="fabrications"] .collection-header{background:#102a3b;}
+body[data-theme="films"] .collection-header{background:#211c19;}
+body[data-theme="interacts"] .collection-header{background:#17241f;}
+.board-trace{stroke-width:4;opacity:.62;}
+.board-pulse{stroke-width:5;stroke-dasharray:14 18;}
+.board-pad{stroke-width:3;fill:#263a2b;}
+@media(max-width:600px){.board-trace{stroke-width:3;}.board-pulse{stroke-width:4;}}
+
 </style>
 </head>
 <body class="collection-page">
