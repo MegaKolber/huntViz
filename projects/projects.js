@@ -61,7 +61,6 @@ function detail(project) {
   const enlarged = frame(large, project.category, 0);
   enlarged.classList.add("enlarged-frame");
   if(project.category==="films"){const finder=element("div","film-viewfinder");finder.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)finder.append(element("i"));const mount=element("div","film-viewfinder-mount");large.replaceWith(mount);mount.append(large,finder);}
-  if(project.category==="films"){const brackets=element("div","focus-brackets");brackets.setAttribute("aria-hidden","true");enlarged.append(brackets);}
   viewer.append(close, enlarged);
   close.addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
