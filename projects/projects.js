@@ -120,13 +120,7 @@ function activateBoard(){
  const board=element("div","circuit-board"); board.setAttribute("aria-hidden","true");
  const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
  board.append(svg); document.body.prepend(board);
- const panel=element("div","board-controls");
- const power=element("button","board-switch","LIGHTS ON");power.type="button";power.setAttribute("aria-pressed","true");
- const label=element("label","board-dial","RESPONSE ");
- const dial=element("input");dial.type="range";dial.min="0";dial.max="100";dial.value="75";dial.setAttribute("aria-label","Mouse response intensity");label.append(dial);
- panel.append(element("span","board-status","● SYSTEM ONLINE"),power,label);
- document.querySelector(".collection-header").append(panel);
- let enabled=true, pointer=null, pending=false, traces=[];
+ let pointer=null, pending=false, traces=[];
  const nodes=[...document.querySelectorAll('.media-frame[data-kind="interacts"],.project-card[data-kind="interacts"]')];
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
  function draw(){
@@ -135,17 +129,23 @@ function activateBoard(){
   svg.setAttribute("viewBox","0 0 "+w+" "+h);board.style.height=h+"px";svg.style.height=h+"px";
   nodes.forEach((node,i)=>{
    const r=node.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+scrollY+r.height/2;
-   const rail=i%2? w-12:12, elbow=y-18-(i%3)*8;
-   const d="M "+rail+" 0 V "+elbow+" H "+x+" V "+y;
+   const side=i%2===0?-1:1;
+   const offPage=i%4<2;
+   const rail=offPage?(side<0?-8:w+8):Math.max(12,Math.min(w-12,x+side*(r.width/2+38+(i%3)*14)));
+   const elbow=Math.max(12,y-r.height/2-12-(i%3)*8);
+   const bend=Math.max(8,Math.min(w-8,x+side*(r.width/2+10)));
+   const startY=Math.max(12,elbow-32-(i%4)*17);
+   const jog=elbow+(i%2?22:-18);
+   const d="M "+rail+" "+startY+" H "+bend+" V "+jog+" H "+(x+side*18)+" V "+elbow+" H "+x+" V "+y;
    const path=document.createElementNS(ns,"path");path.setAttribute("d",d);path.setAttribute("class","board-trace");svg.append(path);
    const pulse=document.createElementNS(ns,"path");pulse.setAttribute("d",d);pulse.setAttribute("class","board-pulse");svg.append(pulse);
-   const dot=document.createElementNS(ns,"circle");dot.setAttribute("cx",rail);dot.setAttribute("cy",elbow);dot.setAttribute("r","4");dot.setAttribute("class","board-pad");svg.append(dot);
+   const dot=document.createElementNS(ns,"circle");dot.setAttribute("cx",rail);dot.setAttribute("cy",startY);dot.setAttribute("r","6");dot.setAttribute("class","board-pad");if(!offPage)svg.append(dot);
    traces.push({node,path,pulse});
   });
  }
  function update(){
   pending=false;
-  const strength=enabled&&!reduced.matches?Number(dial.value)/100:0;
+  const strength=reduced.matches?0:0.75;
   const measurements=nodes.map(node=>{const r=node.getBoundingClientRect();return {node,dx:pointer?pointer.x-r.left-r.width/2:0,dy:pointer?pointer.y-r.top-r.height/2:0};});
   measurements.forEach(({node,dx,dy},i)=>{
    const proximity=pointer?Math.max(0,1-Math.hypot(dx,dy)/330)*strength:0;
@@ -161,8 +161,6 @@ function activateBoard(){
  document.documentElement.addEventListener("pointerleave",()=>{pointer=null;queue();});
  window.addEventListener("blur",()=>{pointer=null;queue();});
  window.addEventListener("scroll",queue,{passive:true});
- power.addEventListener("click",()=>{enabled=!enabled;document.body.classList.toggle("board-off",!enabled);power.textContent=enabled?"LIGHTS ON":"LIGHTS OFF";power.setAttribute("aria-pressed",String(enabled));queue();});
- dial.addEventListener("input",queue);
  let layoutPending=false;function layout(){if(!layoutPending){layoutPending=true;requestAnimationFrame(()=>{layoutPending=false;draw();queue();});}}
  const observer=new ResizeObserver(layout);observer.observe(document.querySelector("#projectContent"));nodes.forEach(n=>observer.observe(n));window.addEventListener("resize",layout);layout();
 }
