@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Hunt Your Vizion</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=masonry5">
-  <script src="projects.js?v=masonry5" defer></script>
+  <link rel="stylesheet" href="projects.css?v=themes1">
+  <script src="projects.js?v=themes1" defer></script>
 <style>
 .project-detail .project-media { display:block; columns:4; column-gap:14px; }
 .project-detail .project-media > * { display:block; width:100%; min-width:0; margin:0 0 14px; break-inside:avoid; aspect-ratio:auto; overflow:hidden; }
@@ -15,6 +15,36 @@
 @media(max-width:760px){.project-detail .project-media{columns:2;}}
 @media(max-width:420px){.project-detail .project-media{columns:2;column-gap:8px;}.project-detail .project-media > *{margin-bottom:8px;}}
 @media(max-width:600px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;}.project-card{min-width:0;}.project-card h2{font-size:1rem;overflow-wrap:anywhere;}}
+
+/* Category themes — scalable frames, no fixed background slots */
+body[data-theme="fabrications"]{background-color:#102a3b;background-image:linear-gradient(#9acde510 1px,transparent 1px),linear-gradient(90deg,#9acde510 1px,transparent 1px),linear-gradient(#9acde518 1px,transparent 1px),linear-gradient(90deg,#9acde518 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;color:#d2e8f5;--cyan:#d2e8f5;--cyan-muted:#9abed0;}
+body[data-theme="fabrications"]::before,body[data-theme="fabrications"]::after{content:"";position:fixed;top:25%;width:clamp(30px,9vw,140px);height:55vh;pointer-events:none;opacity:.22;background-repeat:no-repeat;background-size:contain;background-position:center;z-index:-1;}
+body[data-theme="fabrications"]::before{left:0;background-image:url('../assets/t1.png');}
+body[data-theme="fabrications"]::after{right:0;background-image:url('../assets/t93.png');}
+body[data-theme="films"]{background:radial-gradient(ellipse at top,#30251e,#100f11 65%);--cyan:#f4e7d2;--cyan-muted:#b9a58b;color:var(--cyan);}
+body[data-theme="interacts"]{background-color:#101b20;background-image:linear-gradient(#6cbcb009 50%,transparent 50%);background-size:100% 4px;--cyan:#b9f4d7;--cyan-muted:#80bba7;color:var(--cyan);}
+.collection-header{border-bottom:1px solid currentColor;padding-bottom:18px;}
+.project-heading{border-left:3px solid var(--cyan-muted);padding:12px 16px;margin-bottom:12px;}
+.section-code,.gallery-heading,.frame-label{font-family:ui-monospace,monospace;letter-spacing:.1em;font-size:.72rem;color:var(--cyan-muted);}
+.gallery-heading{margin:28px 0 20px;text-transform:uppercase;border-bottom:1px dashed var(--cyan-muted);padding-bottom:10px;}
+.project-detail .project-media > .media-frame{position:relative;overflow:visible;padding:10px;margin-bottom:18px;break-inside:avoid;display:inline-block;vertical-align:top;}
+.media-frame .gallery-photo,.media-frame video{margin:0;width:100%;}
+.frame-label{display:block;margin-top:8px;text-align:left;}
+.media-frame[data-kind="fabrications"],.project-card[data-kind="fabrications"]{border:1px solid #8fbcd080;background:#102a3b99;padding:12px;}
+.media-frame[data-kind="fabrications"]::before{content:"";position:absolute;left:6px;right:6px;top:-6px;height:7px;border:1px solid #9abed0;border-bottom:0;pointer-events:none;}
+.media-frame[data-kind="fabrications"]::after{content:"↗";position:absolute;bottom:8px;right:8px;color:#9abed0;font-family:monospace;pointer-events:none;}
+.media-frame[data-kind="films"],.project-card[data-kind="films"]{background:#090909;border:1px solid #615747;padding:22px 8px;position:relative;}
+.media-frame[data-kind="films"]::before,.media-frame[data-kind="films"]::after,.project-card[data-kind="films"]::before,.project-card[data-kind="films"]::after{content:"";position:absolute;left:5px;right:5px;height:9px;background:repeating-linear-gradient(90deg,#b6aa94 0 10px,transparent 10px 19px);pointer-events:none;}
+.media-frame[data-kind="films"]::before,.project-card[data-kind="films"]::before{top:5px;}
+.media-frame[data-kind="films"]::after,.project-card[data-kind="films"]::after{bottom:5px;}
+.media-frame[data-kind="interacts"],.project-card[data-kind="interacts"]{border:1px solid #528b79;background:#182c2b;padding:10px;box-shadow:inset 0 0 0 3px #101b20;}
+.media-frame[data-kind="interacts"]{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 120ms ease-out;}
+.media-frame[data-kind="interacts"] .frame-label::before{content:"● ";color:#80d9a7;}
+.project-card{position:relative;}
+.project-card:hover{outline:1px solid var(--cyan-muted);}
+@media(max-width:600px){.project-detail .project-media > .media-frame{padding:6px;margin-bottom:12px;}.project-detail .project-media > .media-frame[data-kind="films"]{padding:20px 5px;}.frame-label{font-size:.6rem;}.project-card[data-kind="fabrications"],.project-card[data-kind="interacts"]{padding:6px;}}
+@media(prefers-reduced-motion:reduce){.media-frame[data-kind="interacts"]{transform:none;transition:none;}}
+
 </style>
 </head>
 <body class="collection-page">
