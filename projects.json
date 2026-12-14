@@ -104,9 +104,34 @@
     "category": "films",
     "title": "Heist",
     "year": "2025",
-    "cover": "",
+    "cover": "projects/films/heist/Screenshot 2026-09-09 at 11.14.05AM.png",
     "description": "A short film project.",
-    "media": []
+    "media": [
+      {
+        "src": "projects/films/heist/Screenshot 2026-09-09 at 11.14.05AM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/heist/Screenshot 2026-09-09 at 11.14.51AM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/heist/Screenshot 2026-09-09 at 11.15.36AM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/heist/Screenshot 2026-09-09 at 11.16.52AM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/heist/Screenshot 2026-09-09 at 11.17.08AM.png",
+        "type": "image"
+      },
+      {
+        "src": "projects/films/heist/Screenshot 2026-09-09 at 11.17.38AM.png",
+        "type": "image"
+      }
+    ]
   },
   {
     "id": "interacts/welcome_to_the_bathroom",
