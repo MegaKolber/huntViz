@@ -5,6 +5,7 @@
     "title": "Magical Museum",
     "year": "2026",
     "cover": "projects/interacts/magical_museum/cover.JPG",
+    "focal_point": "50% 50%",
     "description": "Magical Museum is an interactive children's book that brings its illustrated world to life through animation, technology, and physical fabrication.\n\nReaders place the book inside a custom-built pedestal that recognizes individual pages and displays corresponding 3D animations. Using an optical illusion known as Pepper's Ghost, animated characters appear to exist within a physical space, creating a magical experience that extends beyond the printed page.\n\nBy the end of the fall semester, the team had completed a functional pedestal, two character models, and three 30-second animations, establishing a foundation for continued development.\n\nTeam & Contributions\n\nAbby — Animation Lead\nLed the development of the character animations, contributed to the story, and assisted with illustration.\n\nEvie — Illustration and Design Lead\nLed the visual design and illustration of the children's book, developing its characters and illustrated world.\n\nHannah — 3D Modeling Lead\nLed the creation of the 3D character models and assisted with animation, bringing the illustrated characters into three-dimensional space.\n\nKolby Hunt — Fabrication and Technical Development Lead\nDesigned and constructed the interactive pedestal, developed the page-recognition system, and integrated the hardware and software that display the animations.",
     "media": [
       {
@@ -87,6 +88,7 @@
     "title": "Ice Cream Prop",
     "year": "2026",
     "cover": "projects/fabrications/ice_cream/cover.png",
+    "focal_point": "50% 50%",
     "description": "Props made for an independent short film combining live-action footage with an animated character. Used lightweight spackling, flour, and paint for the ice cream and sealed real cones with Mod Podge.\n\nOne cone was specially built with an internal wire and PVC connection, allowing it to be suspended and manipulated during filming while giving the VFX team a practical object to integrate with the animated character.",
     "media": [
       {
@@ -105,6 +107,7 @@
     "title": "Heist",
     "year": "2025",
     "cover": "projects/films/heist/Screenshot 2026-09-09 at 11.14.05AM.png",
+    "focal_point": "50% 50%",
     "description": "A short film project.",
     "media": [
       {
@@ -139,6 +142,7 @@
     "title": "Welcome to the Bathroom (Game)",
     "year": "",
     "cover": "",
+    "focal_point": "50% 50%",
     "description": "An interactive adaptation of the original short film, built in Google Slides as a choose-your-own-adventure experience. Audience decisions lead through branching narrative pathways and different outcomes.",
     "media": []
   },
@@ -148,6 +152,7 @@
     "title": "Welcome to the Bathroom (Film)",
     "year": "",
     "cover": "",
+    "focal_point": "50% 50%",
     "description": "The original short film that served as the foundation for the interactive narrative adaptation, Welcome to the Bathroom (Game).",
     "media": []
   },
@@ -157,6 +162,7 @@
     "title": "Steelhead Trout",
     "year": "",
     "cover": "projects/fabrications/steelhead/20261008_161533.jpg",
+    "focal_point": "50% 50%",
     "description": "A steel sculpture inspired by a steelhead trout.",
     "media": [
       {
@@ -187,6 +193,7 @@
     "title": "Remote Correspondent",
     "year": "",
     "cover": "projects/films/remote_correspondent/Screenshot 2026-10-01 at 5.34.47PM.png",
+    "focal_point": "50% 50%",
     "description": "A video essay about video essays, created for History of Emerging Media Arts. Filmed during a spring-break trip through Chicago, Niagara Falls, and Toronto, the project uses editing to connect a single presenter across multiple locations in a coordinated field report.",
     "media": [
       {
@@ -217,6 +224,7 @@
     "title": "Giant Wall Owl",
     "year": "",
     "cover": "projects/fabrications/owl/20251109_172009.jpg",
+    "focal_point": "50% 50%",
     "description": "A large owl fabrication designed to be displayed on a wall.",
     "media": [
       {
